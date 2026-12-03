@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T13:50:38.797751+00:00",
+  "checked_at": "2026-12-03T18:07:56.744695+00:00",
   "web": {
     "online": false,
     "message": "HTTP Error 303: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nSee Other"
