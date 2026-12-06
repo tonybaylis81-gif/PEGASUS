@@ -295,10 +295,12 @@ col4.metric("Sentinels", pegasus.count("sentinels"))
 col5.metric("Vault Files", len(vault_keeper.register()) if vault_connected else "NOT CONNECTED")
 
 st.caption(f"Pegasus data directory: {ledger_path}")
-if vault_connected:
-    st.success(f"VALHALLA ENGINEERING VAULT CONNECTED: {Path(vault_path).expanduser().resolve()}")
+if vault_connected and drive_store:
+    st.success(f"VALHALLA ENGINEERING VAULT CONNECTED THROUGH GOOGLE DRIVE: {Path(vault_path).expanduser().resolve()}")
+elif vault_connected:
+    st.warning(f"A local Vault folder is present at {Path(vault_path).expanduser().resolve()}, but live Google Drive synchronization is not configured or verified.")
 else:
-    st.warning("VALHALLA ENGINEERING VAULT NOT CONNECTED. Pegasus is showing its own workspace, not your source Vault. Set VALHALLA_VAULT_PATH to a mounted Vault folder or import a Vault ZIP deliberately. Streamlit Community Cloud local files are not durable storage.")
+    st.warning("VALHALLA ENGINEERING VAULT NOT CONNECTED. Pegasus is showing its own workspace, not your source Vault. Configure a mounted path or the Google Drive connection below. Streamlit Community Cloud local files are not durable storage.")
 
 if drive_error:
     st.error(f"Google Drive connection failed: {drive_error}")
