@@ -1,4 +1,5 @@
 import os
+import json
 import hashlib
 import shutil
 import tempfile
@@ -10,6 +11,7 @@ import streamlit as st
 from pegasus.core import Pegasus
 from pegasus.portable import initialize_portable_root, backup_portable
 from pegasus.vault_keeper import VaultKeeper
+from pegasus.google_drive import GoogleDriveStore
 from pegasus.workflow import WorkflowLedger, STATUSES
 from hydrogen_intel import scan_hydrogen, build_report
 from vast_cash_monitor import run_vast_cash_sentinel, VAST_CASH_URL, VAST_CASH_REPO
@@ -38,7 +40,12 @@ else:
     ledger_path = os.path.join("data", "LEDGER")
 
 vault_path = _setting("VALHALLA_VAULT_PATH", vault_default)
-vault_connected = Path(vault_path).expanduser().is_dir()
+drive_service_account_json = _setting("GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON")
+drive_vault_folder_id = _setting("GOOGLE_DRIVE_VAULT_FOLDER_ID")
+drive_ledger_folder_id = _setting("GOOGLE_DRIVE_LEDGER_FOLDER_ID")
+drive_store = None
+drive_error = None
+drive_sync_summary = {}
 
 # Safely migrate legacy core ledgers from data/ into the unified data/LEDGER
 # directory once. Existing destination files are never overwritten.
@@ -52,6 +59,25 @@ if not home:
         if source.is_file() and not destination.exists():
             shutil.copy2(source, destination)
 
+# If configured, restore the authoritative Vault and ledger from Google Drive
+# before opening the local JSON ledgers. The remote Vault remains read-only.
+if drive_service_account_json and drive_vault_folder_id:
+    try:
+        drive_store = GoogleDriveStore.from_service_account_json(drive_service_account_json)
+        if not st.session_state.get("drive_bootstrapped"):
+            if drive_ledger_folder_id:
+                drive_sync_summary["ledger_download"] = drive_store.download_folder(
+                    drive_ledger_folder_id, ledger_path, overwrite=True
+                )
+            drive_sync_summary["vault_download"] = drive_store.download_folder(
+                drive_vault_folder_id, vault_path, overwrite=True
+            )
+            st.session_state["drive_bootstrapped"] = True
+    except Exception as exc:
+        drive_error = str(exc)
+        drive_store = None
+
+vault_connected = Path(vault_path).expanduser().is_dir()
 pegasus = Pegasus(ledger_path)
 vault_keeper = VaultKeeper(vault_path, ledger_path)
 workflow_ledger = WorkflowLedger(ledger_path)
