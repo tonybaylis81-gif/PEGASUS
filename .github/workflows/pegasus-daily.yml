@@ -28,10 +28,14 @@ jobs:
         env:
           VALHALLA_VAULT_PATH: ${{ vars.VALHALLA_VAULT_PATH }}
         run: python scripts/run_daily.py
-      - name: Persist ledger
+      # Persisting the full ledger to GitHub is disabled by default because
+      # this repository is currently public. Enable PEGASUS_PERSIST_LEDGER only
+      # after moving the repository to private visibility or using secure storage.
+      - name: Persist ledger (explicit opt-in)
+        if: vars.PEGASUS_PERSIST_LEDGER == 'true'
         run: |
           git config user.name "PEGASUS Administrative System"
           git config user.email "pegasus@users.noreply.github.com"
-          git add -f data/*.json
+          git add -f data/LEDGER/*.json
           git diff --cached --quiet || git commit -m "PEGASUS: daily administrative ledger"
           git push
