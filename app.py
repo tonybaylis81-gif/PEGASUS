@@ -16,18 +16,43 @@ from vast_cash_monitor import run_vast_cash_sentinel, VAST_CASH_URL, VAST_CASH_R
 
 st.set_page_config(page_title="PEGASUS", page_icon="🪽", layout="wide")
 
-home = os.environ.get("PEGASUS_HOME")
+def _setting(name, default=""):
+    """Read deployment settings from environment first, then Streamlit Secrets."""
+    value = os.environ.get(name)
+    if value:
+        return value
+    try:
+        value = st.secrets.get(name, default)
+    except Exception:
+        value = default
+    return value or default
+
+
+home = _setting("PEGASUS_HOME")
 if home:
     initialize_portable_root(home)
-    pegasus = Pegasus()
-    vault_path = os.path.join(home, "VAULT", "VALHALLA ENGINEERING VAULT")
+    vault_default = os.path.join(home, "VAULT", "VALHALLA ENGINEERING VAULT")
     ledger_path = os.path.join(home, "LEDGER")
 else:
-    pegasus = Pegasus()
-    vault_path = os.path.join("data", "VAULT", "VALHALLA ENGINEERING VAULT")
+    vault_default = os.path.join("data", "VAULT", "VALHALLA ENGINEERING VAULT")
     ledger_path = os.path.join("data", "LEDGER")
 
-Path(vault_path).mkdir(parents=True, exist_ok=True)
+vault_path = _setting("VALHALLA_VAULT_PATH", vault_default)
+vault_connected = Path(vault_path).expanduser().is_dir()
+
+# Safely migrate legacy core ledgers from data/ into the unified data/LEDGER
+# directory once. Existing destination files are never overwritten.
+if not home:
+    legacy_data = Path("data")
+    target_ledger = Path(ledger_path)
+    target_ledger.mkdir(parents=True, exist_ok=True)
+    for filename in ("records.json", "documents.json", "tasks.json", "commands.json", "sentinels.json", "portable_manifest.json"):
+        source = legacy_data / filename
+        destination = target_ledger / filename
+        if source.is_file() and not destination.exists():
+            shutil.copy2(source, destination)
+
+pegasus = Pegasus(ledger_path)
 vault_keeper = VaultKeeper(vault_path, ledger_path)
 workflow_ledger = WorkflowLedger(ledger_path)
 
@@ -209,7 +234,7 @@ st.caption("Valhalla Engineering Administrative & Command System")
 st.divider()
 
 st.markdown("## UPLOAD YOUR VALHALLA ENGINEERING VAULT")
-st.caption("Choose the ZIP downloaded from Google Drive, or drag and drop it into the area below. Your Google Drive original is not changed.")
+st.caption("Choose the ZIP downloaded from Google Drive, or drag and drop it below. The Google Drive original is unchanged. On Community Cloud, an imported copy in local app storage may disappear after a restart or redeploy.")
 vault_upload = st.file_uploader(
     "Drop your Vault ZIP here, or browse files",
     type=["zip"],
@@ -241,9 +266,13 @@ col1.metric("Records", pegasus.count("records"))
 col2.metric("Documents", pegasus.count("documents"))
 col3.metric("Tasks", pegasus.count("tasks"))
 col4.metric("Sentinels", pegasus.count("sentinels"))
-col5.metric("Vault Files", len(vault_keeper.register()))
+col5.metric("Vault Files", len(vault_keeper.register()) if vault_connected else "NOT CONNECTED")
 
-st.caption(f"Portable home: {os.environ.get('PEGASUS_HOME', 'local project data')}")
+st.caption(f"Pegasus data directory: {ledger_path}")
+if vault_connected:
+    st.success(f"VALHALLA ENGINEERING VAULT CONNECTED: {Path(vault_path).expanduser().resolve()}")
+else:
+    st.warning("VALHALLA ENGINEERING VAULT NOT CONNECTED. Pegasus is showing its own workspace, not your source Vault. Set VALHALLA_VAULT_PATH to a mounted Vault folder or import a Vault ZIP deliberately. Streamlit Community Cloud local files are not durable storage.")
 
 tabs = st.tabs(["Command", "HYDROGEN INTELLIGENCE", "Records", "Documents", "Tasks", "Sentinels", "VAULT KEEPER", "Workflows"])
 
@@ -417,15 +446,62 @@ with tabs[3]:
             st.success(f"Document registered: {item['id']}")
 
 with tabs[4]:
-    st.subheader("Task Ledger")
-    st.dataframe(pegasus.list_items("tasks"), use_container_width=True, hide_index=True)
+    st.subheader("Task Ledger & Approval Queue")
+    st.caption("PEGASUS records assignments and tracks verified progress. This deployment does not yet have autonomous Minion workers; task status updates are administrative tracking, not proof of automated execution.")
     with st.form("task_form"):
         description = st.text_input("Task")
-        assignee = st.selectbox("Authority", ["Pegasus", "Sentinel Lieutenant", "Minion", "Human"])
+        assignee = st.selectbox("Assign to", ["Pegasus", "Sentinel Lieutenant", "Minion", "Human"])
         submitted = st.form_submit_button("Create Task")
         if submitted and description.strip():
             item = pegasus.create_task(description.strip(), assignee)
-            st.success(f"Task created: {item['id']}")
+            st.success(f"Task created: {item['id']} | Status: {item['status']}")
+            st.rerun()
+
+    task_items = pegasus.list_items("tasks")
+    if task_items:
+        st.dataframe(task_items, use_container_width=True, hide_index=True)
+        task_ids = [item["id"] for item in task_items]
+        selected_task_id = st.selectbox("Select task to administer", task_ids)
+        selected_task = next(item for item in task_items if item["id"] == selected_task_id)
+        st.write({
+            "Task": selected_task["description"],
+            "Assigned to": selected_task["assignee"],
+            "Status": selected_task["status"],
+            "Authorization": selected_task.get("authorization_status", "LEGACY / NOT SET"),
+            "Execution mode": selected_task.get("execution_mode", "LEGACY TASK"),
+        })
+        if selected_task.get("human_authorization_required") and selected_task.get("authorization_status") != "APPROVED":
+            with st.form("task_authorization_form"):
+                st.warning("This delegated task is held until human authority approves it.")
+                confirm_authority = st.checkbox("I authorize this task to enter the work queue.")
+                authorize = st.form_submit_button("AUTHORIZE TASK")
+                if authorize:
+                    if confirm_authority:
+                        pegasus.authorize_task(selected_task_id, "Founder / Human Authority")
+                        st.success("Task authorized and placed in the queue.")
+                        st.rerun()
+                    else:
+                        st.error("Authorization checkbox is required.")
+        else:
+            allowed_statuses = ["QUEUED", "IN_PROGRESS", "BLOCKED_APPROVAL", "COMPLETE", "FAILED", "CANCELLED"]
+            current_status = selected_task.get("status", "QUEUED")
+            with st.form("task_update_form"):
+                new_status = st.selectbox(
+                    "Update task status",
+                    allowed_statuses,
+                    index=allowed_statuses.index(current_status) if current_status in allowed_statuses else 0,
+                )
+                result_note = st.text_area("Work result / verification note")
+                update = st.form_submit_button("UPDATE TASK RECORD")
+                if update:
+                    try:
+                        pegasus.update_task(selected_task_id, new_status, result_note)
+                        st.success("Task record updated and audit event written.")
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(f"Task update rejected: {exc}")
+    else:
+        st.info("No tasks have been entered yet.")
 
 with tabs[5]:
     st.subheader("Chain of Command")
@@ -440,12 +516,12 @@ with tabs[5]:
 
 with tabs[6]:
     st.subheader("VALHALLA ENGINEERING VAULT")
-    st.caption("Inventory, verify, search and reconcile the Vault. PEGASUS does not move, rename or delete Vault files without human authorization.")
-    st.caption(f"Active Vault path: {vault_path}")
-    if Path(vault_path).is_dir():
-        st.success("Vault folder is present in this running environment.")
+    st.caption("Inventory, verify, search and reconcile the existing Vault. PEGASUS does not move, rename or delete Vault files without human authorization.")
+    if not vault_connected:
+        st.error("Vault connection is not established. Inventory and reconciliation are disabled until the actual Vault folder is mounted or imported.")
+        st.code('VALHALLA_VAULT_PATH = "/path/to/VALHALLA ENGINEERING VAULT"')
     else:
-        st.warning("No Vault folder is currently mounted in this running environment. Import a Vault ZIP or connect the portable drive before expecting a file inventory.")
+        st.caption(f"Connected Vault path: {Path(vault_path).expanduser().resolve()}")
     if st.button("PREPARE PEGASUS LEDGER + VAULT BACKUP", use_container_width=True):
         try:
             with st.spinner("Preparing a complete portable backup..."):
@@ -461,13 +537,13 @@ with tabs[6]:
             st.error(f"Backup could not be prepared: {exc}")
 
     action_col, reconcile_col = st.columns(2)
-    if action_col.button("SCAN / REFRESH VAULT INVENTORY", type="primary", use_container_width=True):
+    if action_col.button("SCAN / REFRESH VAULT INVENTORY", type="primary", use_container_width=True, disabled=not vault_connected):
         with st.spinner("PEGASUS is hashing and registering Vault files..."):
             inventory = vault_keeper.inventory()
         st.success(f"Vault inventory refreshed: {len(inventory)} files registered.")
         st.rerun()
 
-    if reconcile_col.button("RUN VAULT RECONCILIATION", use_container_width=True):
+    if reconcile_col.button("RUN VAULT RECONCILIATION", use_container_width=True, disabled=not vault_connected):
         with st.spinner("Checking duplicates, filing sections and numbering candidates..."):
             report = vault_keeper.reconcile()
         st.session_state["vault_reconciliation"] = report
