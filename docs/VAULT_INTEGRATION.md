@@ -21,3 +21,11 @@ The GitHub worker cannot see a private/local Vault unless that Vault is delibera
 
 ## Chain
 Vault → PEGASUS → Sentinel Lieutenant → Minion → Result → Inspection → Archive
+
+## Important deployment boundary
+
+A Vault ZIP imported through the Streamlit console is written to the filesystem available to that running application. PEGASUS does not automatically synchronize that copy back to Google Drive, and a hosted GitHub Actions runner cannot see files on the user's PC or a locally mounted drive.
+
+The scheduled GitHub worker can scan a Vault only when `VALHALLA_VAULT_PATH` points to a directory actually mounted and available to that worker. If it is not configured, the daily cycle checks the default portable path, reports the Vault as unavailable, and records one outstanding human exception rather than creating a new duplicate task every day.
+
+Use **DOWNLOAD PEGASUS LEDGER + VAULT BACKUP** from the Vault Keeper tab to export the data currently present in the running application. A successful import is not a substitute for a verified backup. Confirm the backup ZIP contains the expected Vault sections before relying on it.
