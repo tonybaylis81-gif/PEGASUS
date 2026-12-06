@@ -7,7 +7,7 @@ from pathlib import Path
 
 import streamlit as st
 from pegasus.core import Pegasus
-from pegasus.portable import initialize_portable_root
+from pegasus.portable import initialize_portable_root, backup_portable
 from pegasus.vault_keeper import VaultKeeper
 from pegasus.workflow import WorkflowLedger, STATUSES
 from hydrogen_intel import scan_hydrogen, build_report
@@ -43,6 +43,30 @@ if "hydrogen_scan" not in st.session_state:
 
 if "vast_cash_sentinel" not in st.session_state:
     st.session_state.vast_cash_sentinel = None
+
+
+def create_portable_backup_bytes():
+    """Create a downloadable backup of the current PEGASUS ledger and Vault."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp) / "PEGASUS"
+        initialize_portable_root(root)
+        ledger_source = Path(ledger_path)
+        vault_source = Path(vault_path)
+        if ledger_source.exists():
+            shutil.copytree(ledger_source, root / "LEDGER", dirs_exist_ok=True)
+        if vault_source.exists():
+            shutil.copytree(
+                vault_source,
+                root / "VAULT" / "VALHALLA ENGINEERING VAULT",
+                dirs_exist_ok=True,
+            )
+        total_bytes = sum(
+            path.stat().st_size for path in root.rglob("*") if path.is_file()
+        )
+        if total_bytes > 500 * 1024 * 1024:
+            raise ValueError("The backup exceeds the 500 MB download safety limit.")
+        archive_path = backup_portable(root, Path(tmp) / "PEGASUS_BACKUP")
+        return Path(archive_path).read_bytes()
 
 def _zip_member_sha256(zf, member):
     digest = hashlib.sha256()
@@ -401,6 +425,22 @@ with tabs[5]:
 with tabs[6]:
     st.subheader("VALHALLA ENGINEERING VAULT")
     st.caption("Inventory, verify, search and reconcile the Vault. PEGASUS does not move, rename or delete Vault files without human authorization.")
+    st.caption(f"Active Vault path: {vault_path}")
+    if Path(vault_path).is_dir():
+        st.success("Vault folder is present in this running environment.")
+    else:
+        st.warning("No Vault folder is currently mounted in this running environment. Import a Vault ZIP or connect the portable drive before expecting a file inventory.")
+    try:
+        backup_bytes = create_portable_backup_bytes()
+        st.download_button(
+            "DOWNLOAD PEGASUS LEDGER + VAULT BACKUP",
+            data=backup_bytes,
+            file_name=f"PEGASUS_BACKUP_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip",
+            mime="application/zip",
+            use_container_width=True,
+        )
+    except Exception as exc:
+        st.warning(f"Backup could not be prepared: {exc}")
 
     action_col, reconcile_col = st.columns(2)
     if action_col.button("SCAN / REFRESH VAULT INVENTORY", type="primary", use_container_width=True):
