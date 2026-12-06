@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "system_identity": {
+    "system": "PEGASUS",
+    "organization": "VALHALLA INDUSTRIAL UTILITY APPLICATIONS INC.",
+    "role": "Administrative & Command System",
+    "primary_authority": "Founder, CEO, and Executive Director Jason Don Mabbutt",
+    "chain": "PEGASUS -> Sentinel Lieutenant -> Minion",
+    "vault": "VALHALLA ENGINEERING VAULT",
+    "data_format": "Portable",
+    "audit": "Enabled",
+    "destructive_operations": "Disabled by default",
+    "human_authorization": "Required for consequential actions"
+  },
+  "created_at": "2026-12-06T19:25:39.905359+00:00",
+  "last_initialized_at": "2026-12-06T19:25:39.905363+00:00"
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "TSK-20261206-C0A186",
+    "description": "Valhalla Engineering Vault is not accessible to PEGASUS.",
+    "assignee": "HUMAN",
+    "status": "QUEUED",
+    "human_authorization_required": true,
+    "created_at": "2026-12-06T19:25:39.905897+00:00",
+    "priority": "EXCEPTION"
+  }
+]
