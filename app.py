@@ -139,7 +139,7 @@ def _available_import_path(destination, reserved):
 
 def ingest_vault_zip(uploaded_zip):
     """Import safely; skip identical files and preserve differing name collisions."""
-    target = Path(vault_path).resolve()
+    target = Path(vault_path).expanduser().resolve()
     target.mkdir(parents=True, exist_ok=True)
     if uploaded_zip.size > 500 * 1024 * 1024:
         raise ValueError("The ZIP file exceeds the 500 MB upload limit.")
@@ -522,7 +522,9 @@ with tabs[6]:
         st.code('VALHALLA_VAULT_PATH = "/path/to/VALHALLA ENGINEERING VAULT"')
     else:
         st.caption(f"Connected Vault path: {Path(vault_path).expanduser().resolve()}")
-    if st.button("PREPARE PEGASUS LEDGER + VAULT BACKUP", use_container_width=True):
+    if not vault_connected:
+        st.info("A complete Ledger + Vault backup is disabled until the real Vault folder is connected.")
+    if st.button("PREPARE PEGASUS LEDGER + VAULT BACKUP", use_container_width=True, disabled=not vault_connected):
         try:
             with st.spinner("Preparing a complete portable backup..."):
                 backup_bytes = create_portable_backup_bytes()
