@@ -300,6 +300,15 @@ if vault_connected:
 else:
     st.warning("VALHALLA ENGINEERING VAULT NOT CONNECTED. Pegasus is showing its own workspace, not your source Vault. Set VALHALLA_VAULT_PATH to a mounted Vault folder or import a Vault ZIP deliberately. Streamlit Community Cloud local files are not durable storage.")
 
+if drive_error:
+    st.error(f"Google Drive connection failed: {drive_error}")
+elif drive_store and drive_vault_folder_id and drive_ledger_folder_id:
+    st.success("Google Drive Vault + PEGASUS ledger synchronization is configured.")
+elif drive_store and drive_vault_folder_id:
+    st.warning("Google Drive Vault sync is active, but durable PEGASUS ledger storage is not configured. Set GOOGLE_DRIVE_LEDGER_FOLDER_ID.")
+else:
+    st.info("Google Drive synchronization is not configured. This app is currently using local application storage only.")
+
 tabs = st.tabs(["Command", "HYDROGEN INTELLIGENCE", "Records", "Documents", "Tasks", "Sentinels", "VAULT KEEPER", "Workflows"])
 
 with tabs[0]:
@@ -677,3 +686,14 @@ with tabs[7]:
                 st.dataframe(matching, use_container_width=True, hide_index=True)
     else:
         st.info("No workflow plans yet. Create one above to begin.")
+
+
+# Persist the small administrative ledger to its dedicated Drive folder after
+# each app interaction. Vault source files are downloaded read-only and never
+# uploaded back to the user's authoritative Vault folder.
+if drive_store and drive_ledger_folder_id:
+    try:
+        drive_sync_summary["ledger_upload"] = drive_store.upload_folder(ledger_path, drive_ledger_folder_id)
+        st.session_state["drive_last_ledger_sync"] = datetime.now().isoformat(timespec="seconds")
+    except Exception as exc:
+        st.error(f"PEGASUS ledger could not synchronize to Google Drive: {exc}")
