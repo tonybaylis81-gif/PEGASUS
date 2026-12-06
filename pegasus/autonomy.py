@@ -31,5 +31,5 @@ class AutonomousCycle:
                 for task in tasks
             )
             if not open_exception_exists:
-                self.pegasus.create_exception(self.VAULT_EXCEPTION, "HUMAN")
+                self.pegasus.create_exception(self.VAULT_EXCEPTION, "Human")
         return status
