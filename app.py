@@ -55,6 +55,21 @@ def create_portable_backup_bytes():
         vault_source = Path(vault_path)
         if ledger_source.exists():
             shutil.copytree(ledger_source, root / "LEDGER", dirs_exist_ok=True)
+        # In local-project mode, Pegasus core JSON ledgers live in data/ while
+        # Vault Keeper's register/audit files live in data/LEDGER.
+        core_ledger_source = Path(pegasus.data_dir)
+        if core_ledger_source.exists():
+            for ledger_file in core_ledger_source.glob("*.json"):
+                if ledger_file.is_file():
+                    shutil.copy2(ledger_file, root / "LEDGER" / ledger_file.name)
+        if home:
+            for folder_name in ("CORE", "ARCHIVE", "BACKUPS", "PEGASUS_BOOTSTRAP"):
+                source_folder = Path(home) / folder_name
+                if source_folder.is_dir():
+                    shutil.copytree(source_folder, root / folder_name, dirs_exist_ok=True)
+            source_manifest = Path(home) / "portable_manifest.json"
+            if source_manifest.is_file():
+                shutil.copy2(source_manifest, root / "portable_manifest.json")
         if vault_source.exists():
             shutil.copytree(
                 vault_source,
