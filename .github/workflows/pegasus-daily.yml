@@ -1,6 +1,12 @@
 name: PEGASUS Daily Administrative Cycle
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/pegasus-daily.yml"
+      - "scripts/run_daily.py"
+      - "pegasus/autonomy.py"
   schedule:
     - cron: "15 7 * * *"
   workflow_dispatch:
