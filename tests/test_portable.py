@@ -21,3 +21,22 @@ def test_pegasus_uses_portable_home(tmp_path: Path, monkeypatch):
     p.create_record("Portable test", "Administrative")
     assert (root / "LEDGER" / "records.json").is_file()
     assert p.count("records") == 1
+
+
+def test_portable_backup_contains_ledger_and_vault(tmp_path: Path):
+    from zipfile import ZipFile
+    from pegasus.portable import backup_portable
+
+    root = tmp_path / "PEGASUS"
+    initialize_portable_root(root)
+    (root / "LEDGER" / "records.json").write_text("[]", encoding="utf-8")
+    vault = root / "VAULT" / "VALHALLA ENGINEERING VAULT" / "00 CORPORATE"
+    vault.mkdir(parents=True)
+    (vault / "corporate-record.txt").write_text("Protected source record", encoding="utf-8")
+
+    archive = backup_portable(root, tmp_path / "PEGASUS_BACKUP")
+    with ZipFile(archive) as bundle:
+        names = set(bundle.namelist())
+
+    assert "LEDGER/records.json" in names
+    assert "VAULT/VALHALLA ENGINEERING VAULT/00 CORPORATE/corporate-record.txt" in names
