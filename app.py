@@ -46,6 +46,7 @@ drive_ledger_folder_id = _setting("GOOGLE_DRIVE_LEDGER_FOLDER_ID")
 drive_store = None
 drive_error = None
 drive_sync_summary = {}
+vault_drive_file_count = int(st.session_state.get("vault_drive_file_count", 0))
 
 # Safely migrate legacy core ledgers from data/ into the unified data/LEDGER
 # directory once. Existing destination files are never overwritten.
@@ -72,6 +73,11 @@ if drive_service_account_json and drive_vault_folder_id:
             drive_sync_summary["vault_download"] = drive_store.download_folder(
                 drive_vault_folder_id, vault_path, overwrite=True
             )
+            vault_drive_file_count = sum(
+                drive_sync_summary["vault_download"].get(key, 0)
+                for key in ("downloaded", "unchanged", "preserved_collisions")
+            )
+            st.session_state["vault_drive_file_count"] = vault_drive_file_count
             st.session_state["drive_bootstrapped"] = True
     except Exception as exc:
         drive_error = str(exc)
@@ -80,6 +86,7 @@ if drive_service_account_json and drive_vault_folder_id:
 vault_path_object = Path(vault_path).expanduser()
 vault_file_count = sum(1 for item in vault_path_object.rglob("*") if item.is_file()) if vault_path_object.is_dir() else 0
 vault_connected = vault_file_count > 0
+vault_drive_connected = bool(drive_store and vault_drive_file_count > 0)
 pegasus = Pegasus(ledger_path)
 vault_keeper = VaultKeeper(vault_path, ledger_path)
 workflow_ledger = WorkflowLedger(ledger_path)
@@ -307,10 +314,12 @@ col4.metric("Sentinels", pegasus.count("sentinels"))
 col5.metric("Vault Files", len(vault_keeper.register()) if vault_connected else "NOT CONNECTED")
 
 st.caption(f"Pegasus data directory: {ledger_path}")
-if vault_connected and drive_store:
-    st.success(f"VALHALLA ENGINEERING VAULT CONNECTED THROUGH GOOGLE DRIVE: {Path(vault_path).expanduser().resolve()}")
+if vault_drive_connected:
+    st.success(f"VALHALLA ENGINEERING VAULT CONNECTED THROUGH GOOGLE DRIVE: {Path(vault_path).expanduser().resolve()} ({vault_drive_file_count} source files synchronized)")
 elif vault_connected:
-    st.warning(f"A local Vault folder is present at {Path(vault_path).expanduser().resolve()}, but live Google Drive synchronization is not configured or verified.")
+    st.warning(f"A local Vault copy is present at {Path(vault_path).expanduser().resolve()}, but a live Google Drive source has not been verified.")
+elif drive_store:
+    st.warning("Google Drive credentials are accepted, but the configured Vault folder returned no files.")
 else:
     st.warning("VALHALLA ENGINEERING VAULT NOT CONNECTED. Pegasus is showing its own workspace, not your source Vault. Configure a mounted path or the Google Drive connection below. Streamlit Community Cloud local files are not durable storage.")
 
