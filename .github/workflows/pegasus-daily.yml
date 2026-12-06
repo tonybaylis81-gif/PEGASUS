@@ -27,6 +27,9 @@ jobs:
       - name: Run PEGASUS administrative cycle
         env:
           VALHALLA_VAULT_PATH: ${{ vars.VALHALLA_VAULT_PATH }}
+          GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_VAULT_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_VAULT_FOLDER_ID }}
+          GOOGLE_DRIVE_LEDGER_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_LEDGER_FOLDER_ID }}
         run: python scripts/run_daily.py
       # Persisting the full ledger to GitHub is disabled by default because
       # this repository is currently public. Enable PEGASUS_PERSIST_LEDGER only
