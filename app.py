@@ -3,6 +3,7 @@ import hashlib
 import shutil
 import tempfile
 import zipfile
+from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
@@ -430,17 +431,19 @@ with tabs[6]:
         st.success("Vault folder is present in this running environment.")
     else:
         st.warning("No Vault folder is currently mounted in this running environment. Import a Vault ZIP or connect the portable drive before expecting a file inventory.")
-    try:
-        backup_bytes = create_portable_backup_bytes()
-        st.download_button(
-            "DOWNLOAD PEGASUS LEDGER + VAULT BACKUP",
-            data=backup_bytes,
-            file_name=f"PEGASUS_BACKUP_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip",
-            mime="application/zip",
-            use_container_width=True,
-        )
-    except Exception as exc:
-        st.warning(f"Backup could not be prepared: {exc}")
+    if st.button("PREPARE PEGASUS LEDGER + VAULT BACKUP", use_container_width=True):
+        try:
+            with st.spinner("Preparing a complete portable backup..."):
+                backup_bytes = create_portable_backup_bytes()
+            st.download_button(
+                "DOWNLOAD PREPARED PEGASUS BACKUP",
+                data=backup_bytes,
+                file_name=f"PEGASUS_BACKUP_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip",
+                mime="application/zip",
+                use_container_width=True,
+            )
+        except Exception as exc:
+            st.error(f"Backup could not be prepared: {exc}")
 
     action_col, reconcile_col = st.columns(2)
     if action_col.button("SCAN / REFRESH VAULT INVENTORY", type="primary", use_container_width=True):
