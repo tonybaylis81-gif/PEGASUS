@@ -325,10 +325,12 @@ else:
 
 if drive_error:
     st.error(f"Google Drive connection failed: {drive_error}")
-elif drive_store and drive_vault_folder_id and drive_ledger_folder_id:
+elif vault_drive_connected and drive_ledger_folder_id:
     st.success("Google Drive Vault + PEGASUS ledger synchronization is configured.")
-elif drive_store and drive_vault_folder_id:
+elif vault_drive_connected:
     st.warning("Google Drive Vault sync is active, but durable PEGASUS ledger storage is not configured. Set GOOGLE_DRIVE_LEDGER_FOLDER_ID.")
+elif drive_store:
+    st.warning("Google Drive authentication succeeded, but the configured Vault folder is empty or contains no downloadable files.")
 else:
     st.info("Google Drive synchronization is not configured. This app is currently using local application storage only.")
 
