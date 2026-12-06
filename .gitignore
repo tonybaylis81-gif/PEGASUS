@@ -4,3 +4,7 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 data/*.json
+
+# PEGASUS private ledgers and Vault index are not repository source files.
+data/LEDGER/*.json
+!data/LEDGER/vast_cash_watch_state.json
