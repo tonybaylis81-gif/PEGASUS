@@ -75,7 +75,7 @@ class GoogleDriveStore:
             if not token:
                 return results
 
-    def download_folder(self, folder_id: str, destination: str | Path) -> dict:
+    def download_folder(self, folder_id: str, destination: str | Path, overwrite: bool = False) -> dict:
         if not folder_id:
             raise ValueError("A Google Drive folder ID is required.")
         root = Path(destination).expanduser().resolve()
@@ -106,7 +106,7 @@ class GoogleDriveStore:
                 if target.exists() and item.get("md5Checksum") and _md5(target) == item["md5Checksum"]:
                     totals["unchanged"] += 1
                     continue
-                if target.exists():
+                if target.exists() and not overwrite:
                     target = target.with_name(f"{target.stem}__DRIVE_{item['id'][:8]}{target.suffix}")
                     if target.exists():
                         totals["unchanged"] += 1
