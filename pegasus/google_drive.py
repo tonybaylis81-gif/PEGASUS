@@ -1,10 +1,8 @@
 from __future__ import annotations
 
 import hashlib
-import io
 import json
 import os
-import re
 import tempfile
 from pathlib import Path
 
@@ -18,7 +16,7 @@ GOOGLE_NATIVE_EXPORTS = {
 
 def _safe_name(value: str) -> str:
     name = Path(str(value)).name.strip()
-    name = re.sub(r"[\\x00-\\x1f]", "_", name)
+    name = "".join("_" if ord(char) < 32 else char for char in name)
     if name in {"", ".", ".."}:
         raise ValueError("Google Drive returned an unsafe file or folder name.")
     return name
