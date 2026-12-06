@@ -38,7 +38,9 @@ def main():
     drive_ledger_id = os.environ.get("GOOGLE_DRIVE_LEDGER_FOLDER_ID", "").strip()
     service_account_json = os.environ.get("GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON", "").strip()
 
-    if service_account_json and drive_vault_id:
+    if not service_account_json or not drive_vault_id:
+        drive_error = "Google Drive sync is not configured: service-account JSON and Vault folder ID are required."
+    else:
         try:
             drive_store = GoogleDriveStore.from_service_account_json(service_account_json)
             if drive_ledger_id:
