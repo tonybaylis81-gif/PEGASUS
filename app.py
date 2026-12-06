@@ -77,10 +77,21 @@ if drive_service_account_json and drive_vault_folder_id:
         drive_error = str(exc)
         drive_store = None
 
-vault_connected = Path(vault_path).expanduser().is_dir()
+vault_path_object = Path(vault_path).expanduser()
+vault_file_count = sum(1 for item in vault_path_object.rglob("*") if item.is_file()) if vault_path_object.is_dir() else 0
+vault_connected = vault_file_count > 0
 pegasus = Pegasus(ledger_path)
 vault_keeper = VaultKeeper(vault_path, ledger_path)
 workflow_ledger = WorkflowLedger(ledger_path)
+
+# Automatically hash and register the connected Vault once per app session.
+if vault_connected and not st.session_state.get("vault_auto_inventory"):
+    try:
+        initial_inventory = vault_keeper.inventory()
+        drive_sync_summary["vault_inventory"] = {"files_registered": len(initial_inventory)}
+        st.session_state["vault_auto_inventory"] = True
+    except Exception as exc:
+        drive_error = drive_error or f"Initial Vault inventory failed: {exc}"
 
 # Hydrogen intelligence is scanned on demand from the web.
 # The always-on background watcher is handled by GitHub Actions.
@@ -277,6 +288,7 @@ if st.button(
         with st.spinner("PEGASUS is safely importing your Vault..."):
             result = ingest_vault_zip(vault_upload)
             refreshed = vault_keeper.inventory()
+            st.session_state["vault_auto_inventory"] = True
         st.success(
             f"Vault import complete. {result['imported']} new files imported; "
             f"{result['skipped_identical']} identical files skipped; "
