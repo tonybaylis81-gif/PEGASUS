@@ -1,9 +1,9 @@
 # HYDROGEN ALERT
 
-**PEGASUS alert:** 2026-12-04T18:57:01.367586+00:00
+**PEGASUS alert:** 2026-12-08T05:21:30.393134+00:00
 
 New directly relevant items: 1
 
-## CPKC doubles down on hydrogen locomotives with manufacturing growth in Alberta - CBC
-- Google News - Fuel Cells | 2026-12-04T13:31:31+00:00
-- https://news.google.com/rss/articles/CBMimgFBVV95cUxOVmh1VlVZRVlDSlJvZ3pJc3l6SWVFZ1J0UGZrcGdnLUJZV09wX0RIb3paNlB3aW1OcklxeEF5UVJBcy1WcXFYbkdHYV9kN1pVR2cxNVRLTUIwLWJBQzlnZ1pxRFU0bnQxX1dXUE5hWi1EbVZldS1aY2cxSVJUcmxFVUFvY2ZnWXd5dUJSQXphUWpMbEx6QXNOdlNn?oc=5
+## CPKC Expands Hydrogen Locomotive Fleet, Alberta Manufacturing Operations - Railway Age
+- Google News - Fuel Cells | 2026-12-07T17:01:56+00:00
+- https://news.google.com/rss/articles/CBMitgFBVV95cUxOXzVwNWU4cVo2RWdwRlFOMDVoYzFhX2xBbTFfc21CbXkzZGdYdUhtQ01BbDV1djNVY2s4LWhnYzdxZUpBZHJxU2FMczFEcDBGMXdYOXR0bzBqNnZsbVlibWV6eWJrcWl2XzB2NE9LaHJSM3hjZ3RGSEI5V0dPUF9VU1UtWVJBV2ZBMlQ1MU5YY2N3bEpTZXlZeGI0TUo2b3NKRzRuNHZYdFVLQmk3ZlF4VXNGczhfQQ?oc=5
