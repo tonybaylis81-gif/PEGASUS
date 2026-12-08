@@ -1,13 +1,12 @@
 {
-  "checked_at": "2026-12-04T23:14:08.249708+00:00",
+  "checked_at": "2026-12-08T04:59:43.126604+00:00",
   "web": {
     "online": false,
     "message": "HTTP Error 303: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nSee Other"
   },
   "github": {
-    "online": true,
-    "sha": "94fbafe6c71b",
-    "message": "Make individual SELL cancel and verify conflicting exit orders"
+    "online": false,
+    "message": "HTTP Error 403: rate limit exceeded"
   },
   "paper": {
     "configured": false,
