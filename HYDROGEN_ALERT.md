@@ -1,9 +1,9 @@
 # HYDROGEN ALERT
 
-**PEGASUS alert:** 2026-12-19T20:27:34.523865+00:00
+**PEGASUS alert:** 2026-12-22T00:20:17.854134+00:00
 
 New directly relevant items: 1
 
-## Max Power Extends Lawson Natural Hydrogen Discovery and Expands Saskatchewan Land Base - TipRanks
-- Google News - Saskatchewan | 2026-09-08T07:00:00+00:00
-- https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNEl6ZV9KMU1iRmRPeUlmMEVPMVNHZkRiajlGdXk3OVJzSnAzQjV0bmQyOWtnM09lUGl3enlWRlp1VDQ4TFd1MDRoOXNGUmxUTTJWU3NQV2ZyWjRyZjIyNVJIbGFNWVV2aGNqVm0yWDE3MHNoUWNLVGQ2LTV3SUNtclY2M1JnbzlyQW5IYm5XSVZlMWpXWHBTQmsycHNnb3ZHRVRsblNKa1lZeUEzUzlNcHRSV21QUDJubTdCNF9pOTZYaXUtcDAxUDFIX3AwREFSZVJCRQ?oc=5
+## Natural Hydrogen in Saskatchewan: MAX Power CEO Rob Norris on the Lawson Discovery - The Armchair Trader
+- Google News - Natural Hydrogen | 2026-12-21T15:02:18+00:00
+- https://news.google.com/rss/articles/CBMimAFBVV95cUxOOVdzYThvV0YwUkExdHJGVFA3LUc0bXdIcy1KdnREaTZ2aFdBVU5hQi1rblNMamg0ZTl5N0owOVJ3VmhidDZuU1UwWnBnZmh0LUlJLUlBU1NtOG1FZWU0QmJLdEVVWHlhWTBieWY2d1pGck1wYVUzNVB0OUh5b3N5ZG5TTmVGVVg0dy0wTDFzRWxIS1NYemFoVA?oc=5
