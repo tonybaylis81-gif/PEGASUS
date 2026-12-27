@@ -1,9 +1,9 @@
 # HYDROGEN ALERT
 
-**PEGASUS alert:** 2026-12-26T22:40:18.102800+00:00
+**PEGASUS alert:** 2026-12-27T08:38:06.243144+00:00
 
 New directly relevant items: 1
 
-## Max Power Extends Saskatchewan Natural Hydrogen Play With Lawson 5 Step-Out - TipRanks
-- Google News - Saskatchewan | 2026-09-29T07:00:00+00:00
-- https://news.google.com/rss/articles/CBMixgFBVV95cUxQLTMycnI4dk5FVXpLOUlkRnJHVy1yclM4emdtNTRqeW1BNUpHcmRJbzRMSFJYNGp4QnAwbWp4NWFPRDZwR2FlNVFfUXpJMFR3TjlrUFViMFY4ejkyMk1kWXkwbUo3MW5ySmJMcFZYREpobHZDYUdKeUNkSVBUYVBadjVSTm9rb3locVZyZC1jcEdGQzlfbkc5RkRhdklkMXJmUXNSMkYwbUdNZElYMld3N19XVVVZQ1h1YnhXTlprWlBJbUc3Ymc?oc=5
+## Next Hydrogen and IEPS map out Brooks Newell electrolyzer project in Alberta - Hydrogen Fuel News
+- Google News - Electrolysis | 2026-12-24T08:00:00+00:00
+- https://news.google.com/rss/articles/CBMivwFBVV95cUxQLXFYRjZQM2lLdDdISHFpdF9kS05aNkFETkdzUTRKRWNnc2pEODhJbjNzS2xPSHFkTHNEUElBMlktUEtfMk9nTHBfOF9EU1VSUXVWeGdoWlB5MnI3S0YwdVJZQVlSVDg2ZTFsbXRKSVMxNEhTdlhkVDF2dU5KLXM4S2pfUmZIX2NWSGEyMk1YZzRwZ2R4MVAwY0J5VFRQaVFyRWg5cFBhcm1CRERxN0NCR3NodWhqeS15ZkdCS1JyOA?oc=5
