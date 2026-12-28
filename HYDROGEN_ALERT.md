@@ -1,9 +1,9 @@
 # HYDROGEN ALERT
 
-**PEGASUS alert:** 2026-12-27T20:09:14.247883+00:00
+**PEGASUS alert:** 2026-12-28T16:21:46.591037+00:00
 
 New directly relevant items: 1
 
-## New North Dakota carbon capture project gets funding recommendation - Agweek
-- Google News - North Dakota | 2023-11-07T08:00:00+00:00
-- https://news.google.com/rss/articles/CBMipgFBVV95cUxPdm82a3VGbjhrZWRBTV9hZTM2UFdxZUVCbnJYbmRLaHRfaEZKTHpsNzdTVXQ1Nk55SDljMkc5VFBrUTIxb0dwS0VNS0cycHJkLW1tcHQ3MUQtdWIyNm1vRDhfQXhGSDVVdmk3eGM3aGNNSkJLSW1OdmdBRmpneHNaZjN6Uy1UMThjS0hQdVl0N1FKS0k2YWo3ZU5FV3FQdkdDNzNYaHJ3?oc=5
+## Max Power Expands Scale of Saskatchewan Natural Hydrogen System With Lawson 5, Commences Follow-Up Well - OTC Markets
+- Google News - Natural Hydrogen | 2026-12-21T06:39:51+00:00
+- https://news.google.com/rss/articles/CBMi7AFBVV95cUxPU1VlSnVCajgteTNzVDVVMXRZSE9kU0hPbTRfX2dDQVZtaE1nd2R6bVh2Q1MyUElVZHUtX0E1Z0x1bGxhZkVGQ3BwYWhYbktKSVJJa01wN2dIam1KY283TlBxRFdrMUtqeDVEMGFIcW9VY21IZGJaRTFLVVVqbDZfOFZoa3A2WVdPNW5xWnVIOXR2N1lhRlQ5Wmt5LXBVeDR2dFFyQ2d0N1locWFOYkdmUVR6ZmVVWW9UcFViS1RzTXNaTWFDYTd2SkFZRTdGLWxJeFB2c0xobTY0MC1ZQS11WV9tQkY4QWJuNmRWSw?oc=5
