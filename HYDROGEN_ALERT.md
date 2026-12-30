@@ -1,9 +1,9 @@
 # HYDROGEN ALERT
 
-**PEGASUS alert:** 2026-12-30T23:13:39.963700+00:00
+**PEGASUS alert:** 2026-12-30T23:40:12.996100+00:00
 
 New directly relevant items: 1
 
-## Gevo Abandons ATJ-60 SAF Project, Pivots to North Dakota - energynews.pro
-- Google News - North Dakota | 2026-08-10T07:00:00+00:00
-- https://news.google.com/rss/articles/CBMihAFBVV95cUxORm50cy00UFU1QWtyY1gzOGltQTJncG9oVFhVZTJ2TTRvbUVEd21hVG9GRDdiamUtT2RFb2Z3UTA2SkhVYzluQTVzTTE3cU9WS0xKU2pZQUEzZW4xZzI2ck1hT1RlRTBwVTRZR0FtYlpkSWRfRVNwYkk1ZVpJRnMwNUFuMzI?oc=5
+## Battery storage developer addresses risks, grid benefits of North Dakota project - The Mighty 790 KFGO
+- Google News - North Dakota | 2025-11-20T08:00:00+00:00
+- https://news.google.com/rss/articles/CBMirAFBVV95cUxPb19BM1JoWUtDSUNIUGU3YUQ3WmtmcGozV2Q4X2p2TmNPOWVBWGNzbW5hRmlxQVZTSnJZZ2RSTWxuTkJheWZSV3h6YldPQ2hBY0VSZzZldUdXNS1DRkI1dVNZWEZRWk10QUJLS2taNmt0U0Ezc05WcEJCT0UxZVY3cnVYM0RqWXJ6MGZqcElXV2tnN1hwUUZRTjFsLXRkMFFhdmtXemp4ZXVQdTFJ?oc=5
