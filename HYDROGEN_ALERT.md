@@ -1,9 +1,9 @@
 # HYDROGEN ALERT
 
-**PEGASUS alert:** 2027-01-01T01:19:23.116462+00:00
+**PEGASUS alert:** 2027-01-01T08:51:17.739857+00:00
 
 New directly relevant items: 1
 
-## Coloured Ties Acquires Saskatchewan Hydrogen and Helium Permits and Announces Board Changes - Fuel Cells Works
-- Google News - Hydrogen | 2026-12-31T15:14:00+00:00
-- https://news.google.com/rss/articles/CBMizAFBVV95cUxPUGVCM1NVaVdHSTVxcEdPc21FWjFQeGFhVnNvcTBES2stZ0VuRVNhcGhqcU1RT0lnek15YUd3LURwQmhXNlh1d0NSTlpTUmhYdXRYSlhOcXZlLTZjOUhZaGR3NXNGRGFyV2dRSHhqenZiQ2l5aVdHQ1RxUkVBS1N2Y05OR2tRYkZKNXVuNGtEVlNqNC1VU1VnUk9DNGZPQTM5dS1IZnVTdTNtb0s1RE9fS25Dbjl0cWVLNEw5Vk0ybHVwVXJ3YzVqOWZ6RjQ?oc=5
+## North Dakota coal power plant and largest energy facility to be replaced by wind - Hydrogen Fuel News
+- Google News - North Dakota | 2020-05-13T07:00:00+00:00
+- https://news.google.com/rss/articles/CBMivwFBVV95cUxNU2xjVDlHRzRscDlENkx0Q0loTEtnZGZmTWFaWE5VeURpQVNIbFdXZVhPR1BHU0UxZHhEU1FJbFJOYVI2cjhZa2tMbEJuR1l2SEhBcS1XUnpRNEM3TVo3LWhSNFJpUlV3SzA4Qzc4NVBFSGJDZkc4Y1hoNUlKeWFNeWNKZ1l1anQybWdaajl5dDFpcmxfbzNFZ3V1ZDVSYkkwVFZRWHVOUXNQUkxNZWhGbGluSV82c1I5WXBfZmE1SQ?oc=5
